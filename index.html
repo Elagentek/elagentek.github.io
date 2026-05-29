@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kevin Stuardo — Jedi Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#000;font-family:'Sora',sans-serif;color:#fff;min-height:100vh;overflow-x:hidden}
+
+#stars-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+.page{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+
+/* HERO */
+.hero{background:rgba(255,255,255,0.02);border:0.5px solid rgba(255,232,31,0.2);border-radius:16px;padding:2.5rem 2rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#FFE81F;opacity:.25}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+@media(max-width:600px){.hero-grid{grid-template-columns:1fr}}
+.empire-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,232,31,0.08);border:0.5px solid rgba(255,232,31,0.3);color:#FFE81F;font-size:11px;font-family:'Space Mono',monospace;padding:4px 12px;border-radius:20px;margin-bottom:1rem;letter-spacing:.06em}
+.hero h1{font-size:32px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:.4rem;letter-spacing:-.02em}
+.hero h1 span{color:#FFE81F}
+.hero-sub{font-size:11px;color:rgba(255,255,255,0.4);font-family:'Space Mono',monospace;margin-bottom:1.5rem;line-height:1.8}
+.bio-items{display:flex;flex-direction:column;gap:9px}
+.bio-item{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,0.65)}
+.bio-item i{font-size:15px;color:#5dcaa5;flex-shrink:0}
+.hero-right{display:flex;flex-direction:column;gap:10px}
+.status-card{background:rgba(255,255,255,0.03);border:0.5px solid rgba(255,232,31,0.15);border-radius:10px;padding:.9rem 1.1rem}
+.status-label{font-size:10px;font-family:'Space Mono',monospace;color:rgba(255,232,31,0.5);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.35rem}
+.status-val{font-size:16px;font-weight:700;color:#fff}
+.status-sub{font-size:11px;color:rgba(255,255,255,0.3);margin-top:2px;font-family:'Space Mono',monospace}
+.pulse-dot{display:inline-block;width:7px;height:7px;background:#5dcaa5;border-radius:50%;margin-right:6px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+/* SECTIONS */
+.section{margin-bottom:1.5rem}
+.sec-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;color:rgba(255,232,31,.7);text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.sec-label::before{content:'⚔';font-size:12px}
+.sec-label::after{content:'';flex:1;height:.5px;background:rgba(255,232,31,.15)}
+
+/* STACK BADGES */
+.stack-grid{display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:20px;font-size:11px;font-weight:700;font-family:'Space Mono',monospace;border:.5px solid;transition:transform .15s,border-color .2s;cursor:default}
+.badge:hover{transform:translateY(-2px)}
+.b-java{background:#110800;border-color:#ed8b0045;color:#f5a940}.b-java:hover{border-color:#ed8b0099}
+.b-py{background:#000d1a;border-color:#3670a045;color:#69aef5}.b-py:hover{border-color:#3670a099}
+.b-spring{background:#001000;border-color:#6db33f45;color:#7ed65c}.b-spring:hover{border-color:#6db33f99}
+.b-django{background:#000a05;border-color:#0aaf6045;color:#2dcc9a}.b-django:hover{border-color:#0aaf6099}
+.b-angular{background:#110000;border-color:#dd003145;color:#f06060}.b-angular:hover{border-color:#dd003199}
+.b-aws{background:#0a0600;border-color:#ff990045;color:#ffad33}.b-aws:hover{border-color:#ff990099}
+.b-pg{background:#000510;border-color:#31619245;color:#5b9bd5}.b-pg:hover{border-color:#31619299}
+.b-docker{background:#000c1a;border-color:#2496ed45;color:#4faaff}.b-docker:hover{border-color:#2496ed99}
+.b-ng{background:#000d00;border-color:#00963245;color:#22c55e}.b-ng:hover{border-color:#00963299}
+.b-mysql{background:#000810;border-color:#44798145;color:#4fb3c8}.b-mysql:hover{border-color:#44798199}
+.b-ionic{background:#00061a;border-color:#3880ff45;color:#6699ff}.b-ionic:hover{border-color:#3880ff99}
+.b-wp{background:#000a14;border-color:#117ac945;color:#3399e6}.b-wp:hover{border-color:#117ac999}
+.b-fb{background:#000a14;border-color:#039be545;color:#29b6f6}.b-fb:hover{border-color:#039be599}
+.b-oracle{background:#110000;border-color:#f8000045;color:#ff6666}.b-oracle:hover{border-color:#f8000099}
+
+/* PROJECTS */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:600px){.projects{grid-template-columns:1fr}}
+.proj-card{background:rgba(255,255,255,0.02);border:.5px solid #1a2a1a;border-radius:14px;padding:1.25rem;cursor:pointer;transition:border-color .2s,transform .15s;position:relative;overflow:hidden}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;transition:opacity .25s;opacity:0}
+.proj-card.c1::before{background:#FFE81F}
+.proj-card.c2::before{background:#5dcaa5}
+.proj-card.c3::before{background:#7f77dd}
+.proj-card:hover{transform:translateY(-4px);border-color:rgba(255,232,31,.2)}
+.proj-card:hover::before{opacity:1}
+.proj-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:18px}
+.pi-y{background:rgba(255,232,31,.1)}.pi-y i{color:#FFE81F}
+.pi-t{background:rgba(93,202,165,.1)}.pi-t i{color:#5dcaa5}
+.pi-p{background:rgba(127,119,221,.1)}.pi-p i{color:#7f77dd}
+.proj-name{font-size:14px;font-weight:600;margin-bottom:4px;color:#fff}
+.proj-desc{font-size:12px;color:rgba(255,255,255,.4);line-height:1.55;margin-bottom:10px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:4px}
+.ptag{font-size:10px;font-family:'Space Mono',monospace;padding:2px 7px;border-radius:10px;background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.1);color:rgba(255,255,255,.4)}
+
+/* R2D2 */
+.r2d2-wrap{display:flex;justify-content:center;margin:1.2rem 0}
+.r2d2-wrap img{border-radius:12px;border:.5px solid rgba(255,232,31,.15)}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat-card{background:rgba(255,255,255,.02);border:.5px solid #1a2a1a;border-radius:10px;padding:1rem;text-align:center}
+.stat-num{font-size:24px;font-weight:700;color:#FFE81F;font-family:'Space Mono',monospace}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,.35);margin-top:4px;font-family:'Space Mono',monospace}
+
+/* GITHUB STATS */
+.gh-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:600px){.gh-stats{grid-template-columns:1fr}}
+.gh-stats img{width:100%;border-radius:10px;border:.5px solid rgba(255,232,31,.1)}
+.gh-streak img{width:100%;border-radius:10px;border:.5px solid rgba(255,232,31,.1)}
+.gh-graph{margin-top:12px}
+.gh-graph img{width:100%;border-radius:10px;border:.5px solid rgba(255,232,31,.1)}
+
+/* CONTACT */
+.contact-row{display:flex;gap:10px}
+@media(max-width:500px){.contact-row{flex-direction:column}}
+.contact-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:10px;font-size:12px;font-weight:700;font-family:'Space Mono',monospace;border:.5px solid;cursor:pointer;transition:transform .15s,background .15s;text-decoration:none}
+.contact-btn:hover{transform:translateY(-2px)}
+.cb-li{background:rgba(10,102,194,.08);border-color:rgba(10,102,194,.35);color:#4d94f5}
+.cb-li:hover{background:rgba(10,102,194,.18)}
+.cb-mail{background:rgba(209,72,54,.08);border-color:rgba(209,72,54,.35);color:#f07060}
+.cb-mail:hover{background:rgba(209,72,54,.18)}
+.cb-gh{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+.cb-gh:hover{background:rgba(255,255,255,.1)}
+
+/* QUOTE */
+.quote-wrap{text-align:center;padding:1.5rem 1rem 0;border-top:.5px solid rgba(255,232,31,.15);margin-top:.5rem}
+.quote-text{font-style:italic;font-size:14px;color:rgba(255,255,255,.4);line-height:1.8}
+.quote-attr{font-size:12px;color:rgba(255,232,31,.6);font-family:'Space Mono',monospace;margin-top:.5rem}
+.crawl-badge{display:inline-block;margin-top:1rem;background:rgba(255,232,31,.08);border:.5px solid rgba(255,232,31,.25);color:#FFE81F;font-family:'Space Mono',monospace;font-size:11px;padding:6px 16px;border-radius:20px;letter-spacing:.08em}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:#FFE81F33;border-radius:3px}
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="empire-tag"><i class="ti ti-brand-github"></i>&nbsp;Elagentek · Jedi Edition</div>
+        <h1>Kevin <span>Stuardo</span></h1>
+        <p class="hero-sub">Analista Programador · Est. Ing. Informática<br>Full-Stack · Cloud · OSS Builder</p>
+        <div class="bio-items">
+          <div class="bio-item"><i class="ti ti-code"></i>Construyendo soluciones full-stack escalables</div>
+          <div class="bio-item"><i class="ti ti-cloud"></i>Practicando Cloud & arquitectura de sistemas</div>
+          <div class="bio-item"><i class="ti ti-users"></i>Abierto a colaborar en OSS & startups</div>
+          <div class="bio-item"><i class="ti ti-map-pin"></i>Valparaíso, Chile</div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="status-card">
+          <div class="status-label">misión actual</div>
+          <div class="status-val"><span class="pulse-dot"></span>Disponible</div>
+          <div class="status-sub">Proyectos freelance & colaboraciones</div>
+        </div>
+        <div class="status-card">
+          <div class="status-label">orden jedi</div>
+          <div class="status-val">Backend + Cloud</div>
+          <div class="status-sub">Django · Spring · AWS · Docker</div>
+        </div>
+        <div class="status-card">
+          <div class="status-label">entrenamiento</div>
+          <div class="status-val">K8s · Terraform</div>
+          <div class="status-sub">Event-driven architecture</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STACK -->
+  <div class="section">
+    <div class="sec-label">lightsaber row — tech stack</div>
+    <div class="stack-grid">
+      <span class="badge b-java"><i class="ti ti-coffee"></i>Java</span>
+      <span class="badge b-py"><i class="ti ti-brand-python"></i>Python</span>
+      <span class="badge b-spring"><i class="ti ti-leaf"></i>Spring Boot</span>
+      <span class="badge b-django"><i class="ti ti-server"></i>Django REST</span>
+      <span class="badge b-angular"><i class="ti ti-brand-angular"></i>Angular</span>
+      <span class="badge b-aws"><i class="ti ti-brand-aws"></i>AWS</span>
+      <span class="badge b-pg"><i class="ti ti-database"></i>PostgreSQL</span>
+      <span class="badge b-docker"><i class="ti ti-brand-docker"></i>Docker</span>
+      <span class="badge b-ng"><i class="ti ti-brand-nginx"></i>Nginx</span>
+      <span class="badge b-mysql"><i class="ti ti-database"></i>MySQL</span>
+      <span class="badge b-oracle"><i class="ti ti-database"></i>Oracle</span>
+      <span class="badge b-ionic"><i class="ti ti-device-mobile"></i>Ionic</span>
+      <span class="badge b-fb"><i class="ti ti-brand-firebase"></i>Firebase</span>
+      <span class="badge b-wp"><i class="ti ti-world"></i>WordPress</span>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section">
+    <div class="sec-label">holocron — proyectos destacados</div>
+    <div class="projects">
+      <a class="proj-card c1" href="https://github.com/Elagentek" target="_blank" style="text-decoration:none">
+        <div class="proj-icon pi-y"><i class="ti ti-building-hospital"></i></div>
+        <div class="proj-name">F.A.S.</div>
+        <div class="proj-desc">Gestión alimentaria hospitalaria con trazabilidad completa</div>
+        <div class="proj-tags">
+          <span class="ptag">Django</span><span class="ptag">PostgreSQL</span><span class="ptag">Docker</span><span class="ptag">Nginx</span>
+        </div>
+      </a>
+      <a class="proj-card c2" href="https://github.com/Elagentek" target="_blank" style="text-decoration:none">
+        <div class="proj-icon pi-t"><i class="ti ti-shield-check"></i></div>
+        <div class="proj-name">LeakEnd</div>
+        <div class="proj-desc">Monitoreo de contenido filtrado y automatización DMCA</div>
+        <div class="proj-tags">
+          <span class="ptag">Selenium</span><span class="ptag">Python</span><span class="ptag">Scraping</span>
+        </div>
+      </a>
+      <a class="proj-card c3" href="https://github.com/Elagentek" target="_blank" style="text-decoration:none">
+        <div class="proj-icon pi-p"><i class="ti ti-device-laptop"></i></div>
+        <div class="proj-name">RaccoonDevs</div>
+        <div class="proj-desc">Portafolio y microservicios para PYMEs chilenas</div>
+        <div class="proj-tags">
+          <span class="ptag">Next.js</span><span class="ptag">Tailwind</span><span class="ptag">Vercel</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- R2D2 -->
+  <div class="r2d2-wrap">
+    <img src="https://media.giphy.com/media/CWkoXi05ji0Ny/giphy.gif" width="160" alt="R2D2"/>
+  </div>
+
+  <!-- STATS CARDS -->
+  <div class="section">
+    <div class="sec-label">jedi training log — stats</div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">14+</div><div class="stat-lbl">Tecnologías</div></div>
+      <div class="stat-card"><div class="stat-num">3+</div><div class="stat-lbl">Proyectos OSS</div></div>
+      <div class="stat-card"><div class="stat-num">∞</div><div class="stat-lbl">La Fuerza</div></div>
+    </div>
+  </div>
+
+  <!-- GITHUB STATS IMAGES -->
+  <div class="section">
+    <div class="sec-label">registros del consejo jedi — github</div>
+    <div class="gh-stats">
+      <img src="https://github-readme-stats-git-masterrstaa-rickstaa.vercel.app/api?username=Elagentek&show_icons=true&theme=dark&rank_icon=github&hide_border=true&cache_seconds=1800&bg_color=000000&title_color=FFE81F&icon_color=5dcaa5&text_color=ccddee" alt="GitHub Stats"/>
+      <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Elagentek&layout=compact&theme=dark&hide_border=true&cache_seconds=1800&bg_color=000000&title_color=FFE81F&text_color=ccddee" alt="Top Languages"/>
+    </div>
+    <div class="gh-streak">
+      <img src="https://streak-stats.demolab.com?user=Elagentek&theme=dark&hide_border=true&background=000000&ring=FFE81F&fire=ff6b6b&currStreakLabel=FFE81F&sideLabels=ccddee&dates=667788" alt="GitHub Streak"/>
+    </div>
+    <div class="gh-graph">
+      <img src="https://github-readme-activity-graph.vercel.app/graph?username=Elagentek&bg_color=000000&color=FFE81F&line=5dcaa5&point=ffffff&area=true&area_color=FFE81F&hide_border=true" alt="Activity Graph"/>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section">
+    <div class="sec-label">comlink — contacto</div>
+    <div class="contact-row">
+      <a class="contact-btn cb-li" href="https://www.linkedin.com/in/kevin-alexander-ignacio-stuardo-novoa-44b82620a/" target="_blank"><i class="ti ti-brand-linkedin"></i>LinkedIn</a>
+      <a class="contact-btn cb-mail" href="mailto:tuemail@ejemplo.com"><i class="ti ti-mail"></i>Email</a>
+      <a class="contact-btn cb-gh" href="https://github.com/Elagentek" target="_blank"><i class="ti ti-brand-github"></i>GitHub</a>
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="quote-wrap">
+    <div class="quote-text">"The Force will be with you. Always."</div>
+    <div class="quote-attr">— Obi-Wan Kenobi</div>
+    <div class="crawl-badge">May the Code source be with you</div>
+  </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function initStars() {
+  stars = [];
+  for (let i = 0; i < 200; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() < 0.7 ? 0.5 : Math.random() < 0.5 ? 1 : 1.5,
+      alpha: Math.random(),
+      speed: 0.003 + Math.random() * 0.008
+    });
+  }
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    s.alpha += s.speed;
+    if (s.alpha > 1 || s.alpha < 0) s.speed *= -1;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${Math.abs(s.alpha)})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+window.addEventListener('resize', () => { resize(); initStars(); });
+resize();
+initStars();
+drawStars();
+</script>
+</body>
+</html>
